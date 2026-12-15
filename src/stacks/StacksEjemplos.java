@@ -83,18 +83,21 @@ public class StacksEjemplos {
         //([a]+{a+b}) -> TRUE
         //{[a+{a+b}) -> FALSE
 
-        String c = "()[]{}";
-        Stack s = new Stack<>();
-        for(char l : c){
-            if(c == "(" || c == "[" || c == "{"){
-                s.push(c);
-            }
-            if(c == ")"|| c == "]"|| c == "}"){
-                    u = s.pop();
-                if(u == c){
+        // String c = "()[]{}";
+        // Stack s = new Stack<>();
+        // for(char l : c){
+        //     if(c == "(" || c == "[" || c == "{"){
+        //         s.push(c);
+        //     }
+        //     if(c == ")"|| c == "]"|| c == "}"){
+        //             u = s.pop();
+        //         if(u == c){
 
-                }
-            }
-        }
+        //         }
+        //     }
+        // }
     }
+
+
+    
 }
