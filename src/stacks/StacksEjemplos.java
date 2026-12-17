@@ -73,7 +73,7 @@ public class StacksEjemplos {
         stack.push(p);
         System.out.println("Tamanio\t" + stack.size());
     }
-    private void runEjemplo4(){
+        private void runEjemplo4(){
         System.out.println("\nE4 - Validador");
         //(a+b) -> TRUE
         //(a+b} -> FALSE
@@ -83,21 +83,27 @@ public class StacksEjemplos {
         //([a]+{a+b}) -> TRUE
         //{[a+{a+b}) -> FALSE
 
-        // String c = "()[]{}";
-        // Stack s = new Stack<>();
-        // for(char l : c){
-        //     if(c == "(" || c == "[" || c == "{"){
-        //         s.push(c);
-        //     }
-        //     if(c == ")"|| c == "]"|| c == "}"){
-        //             u = s.pop();
-        //         if(u == c){
-
-        //         }
-        //     }
-        // }
+        String c = "()[]{}";
+        Stack<Character> s = new Stack<>();
+        boolean valido = true;
+        for(char l : c.toCharArray()){
+            if(l == '(' || l == '[' || l == '{'){
+                s.push(l);
+            }
+            if(l == ')'|| l == ']'|| l == '}'){
+                if(s.isEmpty()){
+                    valido = false;
+                } else {
+                    char u = s.pop();
+                    if(!((u == '(' && l == ')') || (u == '[' && l == ']') || (u == '{' && l == '}'))){
+                        valido = false;
+                    }
+                }
+            }
+        }
+        if(!s.isEmpty()){
+            valido = false;
+        }
+        System.out.println(c + " -> " + valido);
     }
-
-
-    
 }
